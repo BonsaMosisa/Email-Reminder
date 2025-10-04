@@ -1,0 +1,309 @@
+<style>
+  .about-section {
+    padding: 100px 0;
+    background: linear-gradient(135deg, #0a192f 0%, #112240 50%, #0a192f 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(
+        circle at 30% 70%,
+        rgba(23, 190, 187, 0.15) 0%,
+        transparent 50%
+      ),
+      radial-gradient(
+        circle at 70% 30%,
+        rgba(0, 119, 182, 0.1) 0%,
+        transparent 50%
+      );
+    pointer-events: none;
+  }
+
+  .about-card {
+    background: rgba(14, 35, 63, 0.95);
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    padding: 3rem;
+    color: #fff;
+    margin-bottom: 2rem;
+    border: 1px solid rgba(102, 252, 241, 0.1);
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .about-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(102, 252, 241, 0.1),
+      transparent
+    );
+    transition: left 0.5s ease;
+  }
+
+  .about-card:hover::before {
+    left: 100%;
+  }
+
+  .about-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  }
+
+  .about-header {
+    text-align: center;
+    margin-bottom: 4rem;
+    position: relative;
+  }
+
+  .about-header h1 {
+    color: #66fcf1;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+    font-size: 3.5rem;
+    background: linear-gradient(135deg, #66fcf1 0%, #45a29e 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 5px 15px rgba(102, 252, 241, 0.3);
+  }
+
+  .about-header p {
+    color: #cbd5e1;
+    font-size: 1.3rem;
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .tech-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    justify-content: center;
+    margin: 3rem 0;
+  }
+
+  .tech-item {
+    background: linear-gradient(145deg, #112240 0%, #0a192f 100%);
+    padding: 1.5rem 2rem;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2),
+      inset 0 1px 0 rgba(102, 252, 241, 0.1);
+    border: 1px solid rgba(102, 252, 241, 0.08);
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+  }
+
+  .tech-item:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3),
+      inset 0 1px 0 rgba(102, 252, 241, 0.15);
+    border-color: rgba(102, 252, 241, 0.2);
+  }
+
+  .tech-item i {
+    font-size: 2rem;
+    background: linear-gradient(135deg, #66fcf1 0%, #45a29e 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .feature-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .feature-list li {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    padding: 1.5rem;
+    background: linear-gradient(145deg, #112240 0%, #0a192f 100%);
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(102, 252, 241, 0.08);
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+  }
+
+  .feature-list li:hover {
+    transform: translateX(12px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    border-color: rgba(102, 252, 241, 0.2);
+  }
+
+  .feature-list i {
+    font-size: 2rem;
+    background: linear-gradient(135deg, #66fcf1 0%, #45a29e 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .section-title {
+    color: #66fcf1;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 2rem;
+    text-shadow: 0 2px 10px rgba(102, 252, 241, 0.3);
+  }
+
+  .section-title i {
+    font-size: 2rem;
+    background: linear-gradient(135deg, #66fcf1 0%, #45a29e 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Color variables for easy customization */
+  :root {
+    --deep-blue: #0a192f;
+    --navy: #112240;
+    --teal-primary: #66fcf1;
+    --teal-secondary: #45a29e;
+    --text-light: #cbd5e1;
+    --text-dark: #1f2937;
+  }
+</style>
+
+<section class="about-section">
+  <div class="container">
+    <div class="about-header">
+      <h1>About Email Reminder</h1>
+      <p>
+        A modern web application designed to help you never miss an important
+        email again. Schedule reminders, stay organized, and boost your
+        productivity.
+      </p>
+    </div>
+
+    <div class="row">
+      <div class="col-lg-6">
+        <div class="about-card">
+          <h2 class="section-title">
+            <i class="bi bi-info-circle"></i>
+            Project Overview
+          </h2>
+          <p>
+            Email Reminder is a full-stack web application that allows users to
+            schedule email reminders for important tasks and communications. The
+            system automatically sends reminder emails at the specified time,
+            ensuring you never miss a follow-up or important deadline.
+          </p>
+          <p>
+            Built with modern web technologies and best practices, the
+            application provides a seamless user experience with a clean,
+            intuitive interface and reliable email delivery system.
+          </p>
+        </div>
+
+        <div class="about-card">
+          <h2 class="section-title">
+            <i class="bi bi-gear"></i>
+            Key Features
+          </h2>
+          <ul class="feature-list">
+            <li>
+              <i class="bi bi-calendar-plus"></i>
+              <div>
+                <strong>Schedule Email Reminders</strong>
+                <p>Set up reminders for any future date and time with ease</p>
+              </div>
+            </li>
+            <li>
+              <i class="bi bi-list-check"></i>
+              <div>
+                <strong>View All Reminders</strong>
+                <p>
+                  Access and manage all your scheduled reminders in one place
+                </p>
+              </div>
+            </li>
+            <li>
+              <i class="bi bi-envelope-check"></i>
+              <div>
+                <strong>Automatic Email Delivery</strong>
+                <p>
+                  Get your reminders delivered automatically at the scheduled
+                  time
+                </p>
+              </div>
+            </li>
+            <li>
+              <i class="bi bi-layout-text-window"></i>
+              <div>
+                <strong>Simple Interface</strong>
+                <p>
+                  User-friendly design that makes scheduling reminders
+                  effortless
+                </p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="about-card">
+          <h2 class="section-title">
+            <i class="bi bi-code-slash"></i>
+            Tech Stack
+          </h2>
+          <div class="tech-stack">
+            <div class="tech-item">
+              <i class="bi bi-filetype-js"></i>
+              <span>Node.js</span>
+            </div>
+            <div class="tech-item">
+              <i class="bi bi-filetype-html"></i>
+              <span>Express.js</span>
+            </div>
+            <div class="tech-item">
+              <i class="bi bi-database"></i>
+              <span>MongoDB</span>
+            </div>
+            <div class="tech-item">
+              <i class="bi bi-envelope"></i>
+              <span>Nodemailer</span>
+            </div>
+            <div class="tech-item">
+              <i class="bi bi-calendar-check"></i>
+              <span>Node-Cron</span>
+            </div>
+            <div class="tech-item">
+              <i class="bi bi-bootstrap"></i>
+              <span>Bootstrap 5</span>
+            </div>
+            <div class="tech-item">
+              <i class="bi bi-filetype-ejs"></i>
+              <span>EJS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
